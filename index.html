@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nepal Electricity Authority - DCS Daily Report</title>
 <style>
-  
+
   :root{
     --bg-image-url: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=60');
     --nea-blue:#004aad;
@@ -17,10 +17,10 @@
     --card-radius:16px;
   }
   *{box-sizing:border-box; font-family:'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;}
-  
+
   html,body{margin:0;padding:0;min-height:100vh;display:flex;flex-direction:column;background:#eef3f9;}
 
-  
+
   .top-header{
     background:linear-gradient(135deg, var(--nea-blue), var(--nea-blue-dark));
     color:#fff;
@@ -32,7 +32,7 @@
     box-shadow:0 4px 14px rgba(0,0,0,0.25);
     flex-wrap:wrap;
   }
-  
+
   .clock-box{
     font-size:28px;
     font-weight:800;
@@ -64,7 +64,7 @@
   }
   .logo-badge img{ width:100%; height:100%; object-fit:cover; }
 
-  
+
   .menu-bar{
     background:var(--nea-green);
     display:flex;
@@ -107,7 +107,7 @@
   }
   .submenu button:hover{background:#eaf2ff;}
 
-  
+
   .main-area{
     flex:1;
     min-height:60vh;
@@ -127,7 +127,7 @@
   }
   .card h2{margin-top:0; color:var(--nea-blue-dark); border-bottom:3px solid var(--nea-green); padding-bottom:8px; font-size:18px;}
 
-  
+
   #section-home.card{
     max-width:480px;
     margin:30px auto;
@@ -164,10 +164,10 @@
   .btn-green:hover{background:#137a3a;}
   .btn-red{background:var(--nea-red);}
   .btn-red:hover{background:#8f1414;}
-  
+
   .btn-pink{background:var(--nea-pink); color:#fff;}
   .btn-pink:hover{background:#c2185b;}
-  
+
   .btn-outline{background:#fff; color:var(--nea-blue); border:2px solid var(--nea-blue);}
   .notice{
     background:#fff8e1; border:2px solid #ffca28; padding:10px 14px; border-radius:10px;
@@ -195,14 +195,14 @@
   .kv-table td{padding:8px; border-bottom:1px solid #e5e5e5; font-size:13px;}
   .kv-table td:first-child{font-weight:700; color:var(--nea-blue-dark); width:55%;}
 
-  
+
   #reportPrintArea{ background:#fff; padding:12px; border-radius:12px; overflow-x:auto; }
   .report-header{ text-align:center; color:var(--nea-blue-dark); font-weight:800; margin-bottom:10px; position:relative; }
   .report-header .logo-badge{ position:absolute; left:0; top:-4px; width:48px; height:48px;}
   .report-header h2{margin:2px 0; font-size:17px;}
   .report-header h3{margin:2px 0; font-size:13px;}
   .report-meta{ font-size:14px; font-weight:800; color:var(--nea-red); margin-bottom:10px; text-align:center; }
-  
+
   .kv-report-table{ width:100%; border-collapse:collapse; margin-top:6px; min-width:300px; }
   .kv-report-table td{ border:2px solid #fff; padding:10px 8px; font-weight:700; font-size:12px; word-break:break-word; }
   .kv-report-table td.kv-label{ background:#a2a1b4; color:#0c0c0c; width:28%; }
@@ -225,7 +225,7 @@
     .kv-report-table td { font-size:11.5px; padding:8px 5px; }
   }
 
-  
+
   .footer{
     background:var(--nea-blue-dark);
     color:#fff;
@@ -239,7 +239,7 @@
 
   .hidden{display:none !important;}
 
-  
+
   .toast{
     position:fixed; top:18px; left:50%; transform:translateX(-50%) translateY(-15px);
     padding:14px 24px; border-radius:12px; font-weight:800; font-size:15px;
@@ -261,7 +261,7 @@
 </head>
 <body>
 
-  
+
   <div class="top-header">
     <div class="logo-badge"><img id="logoImg" src="dayreportapp.png" alt="Logo"></div>
     <div class="header-titles">
@@ -272,7 +272,7 @@
     <div class="clock-box" id="liveClock">--:--:-- --</div>
   </div>
 
-  
+
   <div class="menu-bar">
     <div class="menu-item">
       <button class="menu-btn" onclick="goHome()">Home</button>
@@ -288,10 +288,10 @@
     </div>
   </div>
 
-  
+
   <div class="main-area">
 
-    
+
     <div class="card home-card" id="section-home">
       <button class="notice-close" onclick="document.getElementById('section-home').classList.add('hidden')" title="Close">✕</button>
       <h2>स्वागत छ</h2>
@@ -299,12 +299,12 @@
       माथिको मेनुबाट <b>Data Entry → New Data Entry</b> मार्फत डाटा राख्नुहोस्, वा <b>Report</b> मेनुबाट पुरानो डाटा हेर्नुहोस्।</p>
     </div>
 
-    
+
     <div class="card hidden" id="section-entry-search">
       <h2>New Data Entry - आफुले Entry गर्न चाहेको मिति खोज्नुहोस् पहिला !!!</h2>
       <div class="field-row">
         <div class="field">
-          
+
           <label>मिति (YYYY.MM.DD) *</label>
           <input type="text" id="entrySearchDate" placeholder="YYYY.MM.DD">
         </div>
@@ -319,7 +319,7 @@
       <div id="entrySearchResult"></div>
     </div>
 
-    
+
     <div class="card hidden" id="section-entry-form">
       <h2 id="entryFormTitle">Data Entry Form</h2>
       <div class="field-row">
@@ -339,12 +339,12 @@
       </div>
     </div>
 
-    
+
     <div class="card hidden" id="section-report">
       <h2 class="no-print">Report</h2>
       <div class="field-row no-print">
         <div class="field">
-          
+
           <label>From Date (YYYY.MM.DD) *</label>
           <input type="text" id="reportFromDate" placeholder="YYYY.MM.DD">
         </div>
@@ -363,7 +363,7 @@
         <button class="btn btn-outline" onclick="doReportSearch('weekly')">Weekly</button>
         <button class="btn btn-outline" onclick="doReportSearch('monthly')">Monthly</button>
         <button class="btn btn-green" id="btnExcelDownload" style="display:none;" onclick="downloadReportExcel()">Excel Download</button>
-        
+
         <button class="btn btn-pink" id="btnPrintReport" style="display:none;" onclick="triggerReportPrint()">Print</button>
         <button class="btn btn-red" onclick="closeReportResult(); goHome();">Closed (Home)</button>
       </div>
@@ -372,7 +372,7 @@
 
   </div>
 
-  
+
   <div class="footer">
     <div>System Developed by: Dharan Dcs Team</div>
     <div class="line2">Contact No:- 984245962</div>
@@ -422,16 +422,15 @@
   ];
 
   const FIELD_GROUPS = [
-    { title: "१. लाइन कटौती / जडान", headers: ["ला_का_संख्या","ला_का_रकम"] },
-    { title: "२. Reconnection", headers: ["रि_क_संख्या","रि_क_असुलि_रकम","Reconnections बापत उठेको सेवा सुल्क रकम"] },
-    { title: "३. नयाँ ग्राहक कायम लगत", headers: ["नयाँ_ग्राहक_कायम_लगत_संख्या_सिङ्गल_फेज","नयाँ_ग्राहक_कायम_लगत_संख्या_थ्री_फेज"] },
+    { title: "१. लाइन कटौती /Disconnection ", headers: ["ला_का_संख्या","ला_का_रकम"] },
+    { title: "२. Reconnection / जडान", headers: ["रि_क_संख्या","रि_क_असुलि_रकम","Reconnections बापत उठेको सेवा सुल्क रकम"] },
+    { title: "३. नयाँ ग्राहक कायम लगत", headers: ["नयाँ_ग्राहक_कायम_लगत_संख्या_सिङ्गल_फेज","नयाँ_ग्राहक_कायम_लगत_संख्या_थ्री_फेज","सिस्टममा_लिङ्क_भयको_लगत_फाईल_संख्या"] },
     { title: "४. मिटर बदली", headers: ["मिटर_बदलि_संख्या_सिङ्गल_फेज","मिटर_बदलि_संख्या_थ्री_फेज"] },
-    { title: "५. औसत बिलिङ", headers: ["औसत_युनिट","औसत_रकम"] },
+    { title: "५. औसत बिलिङ", headers: ["औसत_युनिट","औसत_रकम","क्षमता_बृद्दि_संख्या"] },
     { title: "६. कालोपाटि असुली", headers: ["कालोपाटि_असुलि_संख्या","कालोपाटि_असुलि_रकम"] },
-    { title: "७. लगत / क्षमता", headers: ["सिस्टममा_लिङ्क_भयको_लगत_फाईल_संख्या","क्षमता_बृद्दि_संख्या"] },
-    { title: "८. रिसिलिङ्", headers: ["रिसिलिङ् भयकाे संख्या","रिसिलिङ् बाट सुधार भयकाे संख्या"] },
-    { title: "९. मिटर रिडिङ्ग छड्के", headers: ["मिटर रिडिङ्ग छड्के गरियकाे संख्या","मिटर रिडिङ्ग छड्के बाट भेटियकाे कैफियत संख्या","मिटर रिडिङ्ग छड्के बाट भेटियकाे कैफियतकाे विवरण"] },
-    { title: "१०. चुवावट", headers: ["चुवावट भेटियकाे वा समातियकाे संख्या","चुवावट बाट असुल गरियकाे रकम"] }
+    { title: "७. रिसिलिङ्", headers: ["रिसिलिङ् भयकाे संख्या","रिसिलिङ् बाट सुधार भयकाे संख्या"] },
+    { title: "८. मिटर रिडिङ्ग छड्के", headers: ["मिटर रिडिङ्ग छड्के गरियकाे संख्या","मिटर रिडिङ्ग छड्के बाट भेटियकाे कैफियत संख्या","मिटर रिडिङ्ग छड्के बाट भेटियकाे कैफियतकाे विवरण"] },
+    { title: "९. चुवावट", headers: ["चुवावट भेटियकाे वा समातियकाे संख्या","चुवावट बाट असुल गरियकाे रकम"] }
   ];
 
   let toastTimer = null;
@@ -723,7 +722,7 @@
 
     let html = buildReportHeaderHtml(res);
     html += '<table class="kv-report-table">';
-    
+
     const filteredHeaders = headers.filter(function(h){
       return h !== CODE_HEADER && h !== DCS_HEADER && h !== DATE_HEADER;
     });
@@ -818,11 +817,11 @@
     window.print();
   }
 
- 
+
   function formatValue(val, header){
     if(val === undefined || val === null || val === '') return '';
-    
-    
+
+
     const targetAmountHeaders = [
       "ला_का_रकम", 
       "रि_क_असुलि_रकम", 
@@ -836,7 +835,7 @@
       let num = parseFloat(val);
       if(!isNaN(num)){
         let parts = num.toFixed(2).split('.');
-        
+
         let intPart = parts[0];
         let lastThree = intPart.substring(intPart.length - 3);
         let otherNumbers = intPart.substring(0, intPart.length - 3);
@@ -849,7 +848,7 @@
       }
     }
 
-    
+
     return escapeHtml(val);
   }
 
@@ -862,5 +861,127 @@
     alert('सर्भर त्रुटि: ' + (err && err.message ? err.message : err));
   }
 </script>
+
+<style>
+  
+  #singleDateWrap{ flex:0 0 130px; min-width:130px !important; max-width:130px; gap:3px; }
+  #singleDateWrap label{ font-size:11px; }
+  #singleDateWrap input{ padding:6px 8px; font-size:12px; border-radius:8px; }
+
+  
+  @media print{
+    #reportPrintArea{ overflow:visible !important; padding:0; }
+    .kv-report-table{ border-collapse:collapse !important; width:100% !important; }
+    .kv-report-table td{
+      border:1px solid #000 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .kv-report-table td.kv-label{ background:#a2a1b4 !important; }
+    .kv-report-table td.kv-value{ background:#69c582 !important; }
+    .report-header, .report-meta{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+
+<script>
+
+(function(){
+
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+
+  
+  function normalizeSingleDate(s){
+    s = (s || '').toString().trim();
+    if(!s) return '';
+    var parts = s.split(/[.\/,\-\s]+/).filter(function(p){ return p !== ''; });
+    if(parts.length !== 3) return null;
+    if(!parts.every(function(p){ return /^\d+$/.test(p); })) return null;
+    var y = parseInt(parts[0],10), m = parseInt(parts[1],10), d = parseInt(parts[2],10);
+    if(parts[0].length !== 4) return null;
+    if(m < 1 || m > 12 || d < 1 || d > 32) return null;
+    return y + '.' + pad(m) + '.' + pad(d);
+  }
+
+  
+  var btnRow = document.querySelectorAll('#section-report .field-row.no-print')[1];
+  var todayBtn = btnRow ? btnRow.querySelector('button[onclick*="\'today\'"]') : null;
+  if(btnRow && todayBtn){
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.id = 'singleDateWrap';
+    wrap.innerHTML =
+      '<label>Single Date *</label>' +
+      '<input type="text" id="reportSingleDate" placeholder="YYYY.MM.DD">';
+    btnRow.insertBefore(wrap, todayBtn);
+
+    var inp = document.getElementById('reportSingleDate');
+    inp.addEventListener('blur', function(){
+      var n = normalizeSingleDate(inp.value);
+      if(n) inp.value = n;
+    });
+  }
+
+  
+  function computeRange(mode, nd){
+    if(mode === 'today') return { from: nd, to: nd };
+    var p = nd.split('.');
+    var y = parseInt(p[0],10), m = parseInt(p[1],10), d = parseInt(p[2],10);
+    if(mode === 'monthly') return { from: y + '.' + pad(m) + '.01', to: nd };
+    
+    if(d >= 7) return { from: y + '.' + pad(m) + '.' + pad(d-6), to: nd };
+    var pm = m - 1, py = y;
+    if(pm < 1){ pm = 12; py = y - 1; }
+    return { from: py + '.' + pad(pm) + '.' + pad(24 + d), to: nd };
+  }
+
+  var _oldDoReportSearch = doReportSearch;
+  doReportSearch = function(mode){
+    if(mode === 'today' || mode === 'weekly' || mode === 'monthly'){
+      var raw = document.getElementById('reportSingleDate').value;
+      if(!raw.trim()){
+        alert('कृपया Single Date अनिवार्य राख्नुहोस्।');
+        return;
+      }
+      var nd = normalizeSingleDate(raw);
+      if(!nd){
+        alert('मिति गलत छ! याे (YYYY.MM.DD) फर्म्याटमा राख्नुहोस्।');
+        return;
+      }
+      document.getElementById('reportSingleDate').value = nd;
+
+      var dcs = document.getElementById('reportDcs').value;
+      if(!dcs){ alert('DCS नाम अनिवार्य छ।'); return; }
+
+      var r = computeRange(mode, nd);
+      document.getElementById('reportResultArea').innerHTML = '<p>कृपया पर्खनुहोस् Data खोजी हुँदैछ....</p>';
+      
+      callApi('getReportData', { dcsName: dcs, fromDate: r.from, toDate: r.to, mode: 'range' })
+        .then(onReportResult).catch(onServerError);
+      return;
+    }
+
+    var f = document.getElementById('reportFromDate');
+    var t = document.getElementById('reportToDate');
+    var nf = normalizeSingleDate(f.value), nt = normalizeSingleDate(t.value);
+    if(nf) f.value = nf;
+    if(nt) t.value = nt;
+    _oldDoReportSearch(mode);
+  };
+
+  var _oldResetReport = resetReport;
+  resetReport = function(){
+    _oldResetReport();
+    var s = document.getElementById('reportSingleDate');
+    if(s) s.value = '';
+  };
+
+})();
+</script>
+<style>
+  
+  .grid-fields{ gap:16px 24px !important; }
+  .grid-fields .field{ min-width:0 !important; }
+  .grid-fields .field label{ overflow-wrap:anywhere; word-break:break-word; line-height:1.4; }
+</style>
+</body>
 </body>
 </html>
